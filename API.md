@@ -105,3 +105,27 @@ curl -i -X GET http://localhost:8080/workers
 ## status
 Статусы: "Free", "Busy".
 ![10](https://github.com/DoUrA2Sp5Am4P/test-repository/assets/113227954/f5326bde-fe1b-4d10-907c-210aea2c3c6c)
+# Регистрация нового пользователя
+```
+curl -v -X POST -H "Content-type:application/json" -d "{\"username\":\"andrey2\",\"password\":\"pass\"}" localhost:8080/signin
+```
+При успешном выполнение запроса возвращаются cookie **token** и **303 See Other** на **index.html**.
+![signin](https://github.com/DoUrA2Sp5Am4P/test-repository-2/assets/113227954/391c5c65-08d1-4f47-a2c8-2905af02e326)
+# Вход уже зарегистрированного пользователя
+```
+curl -v -X POST -H "Content-type:application/json" -d "{\"username\":\"andrey2\",\"password\":\"pass\"}" localhost:8080/login
+```
+При успешном выполнение запроса возвращаются cookie **token** и **303 See Other** на **index.html**.
+![login](https://github.com/DoUrA2Sp5Am4P/test-repository-2/assets/113227954/9d37c2f2-b26d-423a-b7f5-869cdc1f5118)
+# Выход из системы
+```
+curl -v --cookie "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6IiIsImV4cCI6MTcxMzY4MTgxMH0.wwj3sX31mO7_qThYVKkWBjowDpbMwYlJcvlVjof74eo; Expires=Sun, 21 Apr 2024 06:43:30 GMT" -X POST -H "Content-type:application/json" localhost:8080/logout
+```
+При успешном выполнение запроса возвращаются cookie **token** с невалидными (пустыми) значениями и **303 See Other** на **login.html**.
+![logout](https://github.com/DoUrA2Sp5Am4P/test-repository-2/assets/113227954/87012463-ad2f-4442-80a9-85d22e80ba04)
+# Завершение работы программы
+```
+curl -v -X GET  localhost:8080/exit
+```
+При успешном выполнение запроса программа автоматически завершится через 10 секунд. Данный запрос очень важен, так если в базу данных ещё не сохранились данные (а они сохраняются через промежутки времени **localhost:8080/page7.html**), то после перезагрузки они не восстановятся.
+![exit](https://github.com/DoUrA2Sp5Am4P/test-repository-2/assets/113227954/766fa1c6-07d3-4b75-9440-1c9a21aa4bda)
